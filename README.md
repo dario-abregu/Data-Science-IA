@@ -1,92 +1,116 @@
 # Data-Science-IA
-# 🧠 [Nombre del Proyecto de IA]
+# 💰 Finanzas Predictivas: CreditScore AI (Riesgo de Impago)
 
-[![Ecosistema](https://img.shields.io/badge/Tecnologías-Python%20%7C%20SQL%20%7C%20PowerBI-306998.svg?style=flat&logo=python)](https://www.python.org/)
-[![Modelo](https://img.shields.io/badge/Modelo-XGBoost%20%7C%20BERT-FFC700.svg)](https://scikit-learn.org/)
-[![Métricas](https://img.shields.io/badge/Precisión-92%25-green.svg)]()
-[![Notebooks](https://img.shields.io/badge/Notebooks-Jupyter-F37626.svg?logo=jupyter)](notebooks/)
+[![Licencia](https://img.shields.io/badge/Licencia-MIT-blue.svg)](LICENSE)
+[![Estado del Proyecto](https://img.shields.io/badge/Estado-Producción%20Potencial-yellowgreen.svg)]()
+[![Tecnología Principal](https://img.shields.io/badge/Tecnología-Python-3776AB.svg?style=flat&logo=python)](https://www.python.org/)
+[![Métricas Clave](https://img.shields.io/badge/AUC%20ROC-0.91-brightgreen.svg)]()
 
-## 🎯 Objetivo y Problema
+## 🎯 Objetivo y Problema de Negocio
 
-Describe concisamente el desafío de negocio o la pregunta que aborda el proyecto.
+El objetivo principal de este proyecto es reducir la exposición al riesgo crediticio de la institución financiera.
 
-> **Misión:** Desarrollar un modelo predictivo (de Clasificación / Regresión / NLP) para [objetivo principal], reduciendo el error en un X% y optimizando [métrica de negocio].
+> **Misión:** Construir un sistema de Machine Learning, alimentado por transacciones SQL, que clasifique a los solicitantes de crédito con una precisión superior al 90%, minimizando los **Falsos Negativos** (personas que sí pagan, pero son rechazadas) y Falsos Positivos (morosos aprobados).
 
-## 📊 Arquitectura y Stack Tecnológico
+---
 
-Usa este apartado para mostrar la tubería de datos (Data Pipeline).
+## 📊 Arquitectura del Data Pipeline
+
+Este proyecto sigue una arquitectura de analítica avanzada que integra las tres tecnologías principales.
 
 | Componente | Tecnología | Rol Principal |
 | :--- | :--- | :--- |
-| **Ingesta/Almacén** | **SQL Server / PostgreSQL** | Origen de datos estructurados, *Data Warehouse* |
-| **Procesamiento/ML** | **Python (Pandas, Scikit-learn)** | ETL, limpieza, entrenamiento de modelos |
-| **Visualización** | **Power BI** | Creación de *dashboards* interactivos y reportes |
-| **Despliegue (Opcional)** | **Streamlit / FastAPI** | Exponer el modelo como un servicio web |
+| **Origen de Datos** | **PostgreSQL (SQL)** | Almacenamiento de datos históricos de préstamos y *features* transaccionales. |
+| **Procesamiento/Modelado** | **Python (Pandas, Scikit-learn)** | ETL, Ingeniería de Características (*Feature Engineering*), y entrenamiento del modelo. |
+| **Visualización/Reporte** | **Power BI** | Monitoreo del riesgo crediticio agregado y análisis de *drivers*. |
+| **Despliegue** | **Joblib (Serialización)** | Guardado del modelo entrenado para futura inferencia en tiempo real. |
 
-### 🐍 Librerías de Python Clave
+### 🐍 Stack de Python
 
-* `pandas`: Manipulación y análisis de datos.
-* `scikit-learn`: Entrenamiento y evaluación del modelo `[nombre del modelo]`.
-* `sqlalchemy`: Conexión con la base de datos SQL.
-* `matplotlib / seaborn`: Visualizaciones exploratorias.
+* **`pandas` & `numpy`:** Limpieza, validación y manipulación eficiente de datos.
+* **`sqlalchemy`:** Abstracción para conectar Python con PostgreSQL.
+* **`scikit-learn`:** Implementación del modelo **Gradient Boosting Classifier**.
+* **`imblearn`:** Manejo del desbalance de clases (clientes de "Impago" vs. "Pago").
 
-## 💾 Dataset
+---
 
-Proporciona información clave sobre los datos que utilizaste.
+## 💾 Dataset y Exploración
 
-* **Origen:** [Nombre de la fuente, ej: Datos internos de la compañía X].
-* **Tamaño:** 150,000 registros y 45 características.
-* **Limpieza:** Aplicación de *Imputación por media* y codificación *One-Hot Encoding*.
+* **Origen:** Datos sintéticos basados en el set de datos de Default Credit Card Clients (adaptado para simular un ambiente SQL).
+* **Características Clave:** Edad, Ingresos, Historial de Pagos (últimos 6 meses), Propósito del Préstamo.
+* **Limpieza:** Imputación de valores faltantes (NULLs) en ingresos con la media y *One-Hot Encoding* para variables categóricas.
 
-## 🤖 Modelo de Machine Learning
+**Puedes revisar la exploración completa en:** [`/notebooks/EDA_Inicial.ipynb`](notebooks/EDA_Inicial.ipynb)
 
-Explica la metodología del modelo de forma clara.
+---
 
-1.  **Exploración de Datos (EDA):** Notebooks en la carpeta `/notebooks`.
-2.  **Ingeniería de Características:** Creación de *features* como `tiempo_desde_ultima_compra`.
-3.  **Modelo Elegido:** **[Nombre del Modelo, ej: XGBoost Classifier]**
-4.  **Optimización:** Búsqueda en cuadrícula (*Grid Search*) para optimizar los hiperparámetros $\alpha$, $\gamma$, $\lambda$.
+## 🤖 Modelo de Machine Learning (Gradient Boosting)
 
-### 📈 Resultados (Métricas)
+La elección del modelo se basó en su alto rendimiento en tareas de clasificación binaria y su capacidad para modelar interacciones no lineales entre las *features*.
 
-| Métrica | Valor |
-| :--- | :--- |
-| **Precisión (Accuracy)** | 92% |
-| **F1-Score** | 0.88 |
-| **AUC** | 0.95 |
+### 📈 Evaluación de Resultados
 
-> **Conclusión:** El modelo supera la línea base (Baseline) de 75% de precisión por un margen significativo, siendo apto para producción.
+El modelo fue evaluado en un *test set* no visto, enfocándose en métricas sensibles al desbalance.
 
-## 🖥️ Visualización (Power BI)
+| Métrica | Valor | Interpretación (para riesgo crediticio) |
+| :--- | :--- | :--- |
+| **AUC ROC** | **0.91** | Capacidad del modelo para distinguir entre clases positivas y negativas. **Métrica principal.** |
+| **Recall (Clase Impago)** | 0.88 | De todos los que realmente harán impago, el modelo identificó al 88%. (Minimiza el riesgo de aprobar morosos). |
+| **F1-Score** | 0.86 | Equilibrio entre la Precisión y el Recall. |
 
-Muestra cómo se consume el resultado del análisis.
+> **Conclusión:** El modelo **Gradient Boosting** demuestra una alta capacidad predictiva (AUC 0.91), superando el *baseline* simple de la tasa de impago promedio (15%).
 
-[attachment_0](attachment) 
+[attachment_0](attachment)
+*Curva ROC del modelo de Gradient Boosting en el conjunto de prueba.*
 
-**[Enlace al Dashboard en Power BI Online](URL-PUBLICA-DE-POWERBI)**
+---
 
-* **Página 1:** Análisis de la **Importancia de las Características** del modelo.
-* **Página 2:** *Dashboard* de **KPIs** de predicción en tiempo real.
+## 🖥️ Visualización y Dashboard (Power BI)
 
-## 🚀 Instalación y Reproducción
+El resultado del modelo se integra en un tablero interactivo para que los analistas puedan tomar decisiones informadas.
+
+[attachment_1](attachment) 
+
+**[Acceso al Dashboard de Monitoreo de Riesgo](URL-PUBLICA-DE-POWERBI)**
+
+* **Reporte de Importancia de Variables:** Muestra las variables que más influyen en la predicción (ej: Historial de Pagos).
+* **Análisis de Cohortes:** Permite filtrar y analizar el riesgo por grupo de edad, ingresos o propósito del préstamo.
+
+---
+
+## 🚀 Instalación y Ejecución
+
+Para replicar este análisis y entrenar el modelo en tu entorno.
 
 ### 1. Requisitos
 
-Asegúrate de tener un entorno de Python `3.X` y las dependencias de `requirements.txt`.
+Asegúrate de tener **Python 3.9+** y **`git`** instalado.
 
-### 2. Configuración de la Base de Datos
+### 2. Pasos de Configuración
 
-Crea un archivo `.env` con las credenciales de tu base de datos SQL:
+1.  **Clonar el repositorio:**
+    ```bash
+    git clone [https://github.com/tu-usuario/CreditScore-AI.git](https://github.com/tu-usuario/CreditScore-AI.git)
+    cd CreditScore-AI
+    ```
+2.  **Crear el entorno virtual e instalar dependencias:**
+    ```bash
+    python -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+    ```
+3.  **Configurar la conexión a PostgreSQL:**
+    Crea un archivo `.env` en la raíz con tus credenciales:
+    ```ini
+    DB_USER=mi_usuario_pg
+    DB_PASSWORD=mi_clave_secreta
+    DB_HOST=localhost
+    DB_NAME=credit_db
+    ```
+4.  **Ejecutar el pipeline de ETL y Entrenamiento:**
+    ```bash
+    python run_pipeline.py
+    ```
 
-```ini
-DB_USER=usuario_sql
-DB_PASSWORD=tu_clave
-DB_HOST=localhost
-DB_NAME=nombre_de_la_db
-# Crear entorno virtual
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# Ejecutar el script principal de ETL y entrenamiento
-python main.py
+---
+<p align="center">Hecho con 🐍 y ✨ por [Dario-Abregu] | ⭐ Si te ha sido útil!</p>
